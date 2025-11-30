@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    command: npx nodemon main.js -- -h 0.0.0.0 -p 3000 -c ./cache
+    environment:
+      - NODE_ENV=development
