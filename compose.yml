@@ -2,11 +2,30 @@ services:
   app:
     build: .
     ports:
-      - "3000:3000"
-
+      - "${PORT}:${PORT}"
     volumes:
-      - ./:/app
+      - .:/app
       - /app/node_modules
-    command: npx nodemon main.js -- -h 0.0.0.0 -p 3000 -c ./cache
+    command: npm run dev
+    depends_on:
+      - db
+    env_file:
+      - .env
+
+  db:
+    image: postgres:15-alpine
+    restart: always
     environment:
-      - NODE_ENV=development
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      # Монтуємо скрипт ініціалізації
+      - ./init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+      # Зберігаємо дані БД, щоб вони не зникали після перезапуску
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
