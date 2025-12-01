@@ -20,19 +20,16 @@ const pool = new Pool({
 const connectWithRetry = () => {
   pool.connect((err, client, release) => {
     if (err) {
-      console.error(
-        "Помилка підключення до БД (спроба через 5с):",
-        err.message
-      );
+      console.error("Database connection error (retry after 5s):", err.message);
       setTimeout(connectWithRetry, 5000);
     } else {
-      console.log("Успішне підключення до PostgreSQL");
+      console.log("Successful connection to PostgreSQL");
       release();
     }
   });
 };
 
-setTimeout(connectWithRetry, 8000);
+setTimeout(connectWithRetry, 5000);
 
 const program = new Command();
 program

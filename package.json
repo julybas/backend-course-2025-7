@@ -6,7 +6,7 @@
   "main": "main.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "npx nodemon main.js -- -h 0.0.0.0 -p 3000 -c ./cache"
+    "dev": "npx nodemon -L main.js -- -h 0.0.0.0 -p 3000 -c ./cache"
   },
   "keywords": [],
   "author": "",
